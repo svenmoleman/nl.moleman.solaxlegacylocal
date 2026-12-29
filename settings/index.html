@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  <style>
+    .solax-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 3px solid #f6c542;
+    }
+
+    .solax-brand img {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 auto;
+    }
+
+    .solax-brand h2 {
+      margin: 0;
+      color: #202b35;
+    }
+
+    .solax-brand p {
+      margin: 4px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="solax-brand">
+    <img src="/assets/icon.svg" alt="">
+    <div>
+      <h2 id="brand-title"></h2>
+      <p class="homey-form-paragraph" id="brand-description"></p>
+    </div>
+  </header>
+  <form class="homey-form" id="settings-form">
+    <p class="homey-form-paragraph" id="interval-description"></p>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="poll-interval" id="input-label"></label>
+      <input class="homey-form-input" id="poll-interval" name="poll_interval" type="number" min="1" max="3600" step="1" required>
+    </div>
+    <button class="homey-button-primary-full" id="save-button" type="submit"></button>
+    <p class="homey-form-paragraph" id="status" role="status" aria-live="polite"></p>
+  </form>
+
+  <script>
+    function onHomeyReady(Homey) {
+      const input = document.getElementById('poll-interval');
+      const status = document.getElementById('status');
+      const saveButton = document.getElementById('save-button');
+      const defaultInterval = 30;
+      const minimumInterval = 1;
+      const maximumInterval = 3600;
+
+      document.getElementById('brand-title').textContent = Homey.__('settings.brand_title');
+      document.getElementById('brand-description').textContent = Homey.__('settings.brand_description');
+      document.getElementById('input-label').textContent = Homey.__('settings.interval_label');
+      document.getElementById('interval-description').textContent = Homey.__('settings.interval_description');
+      saveButton.textContent = Homey.__('settings.save');
+
+      Homey.get('poll_interval', function (error, value) {
+        input.value = !error && Number.isInteger(value) && value >= minimumInterval && value <= maximumInterval
+          ? String(value)
+          : String(defaultInterval);
+        Homey.ready();
+      });
+
+      document.getElementById('settings-form').addEventListener('submit', function (event) {
+        event.preventDefault();
+        const interval = Number(input.value);
+        if (!Number.isInteger(interval) || interval < minimumInterval || interval > maximumInterval) {
+          status.textContent = Homey.__('settings.invalid');
+          return;
+        }
+
+        saveButton.disabled = true;
+        Homey.set('poll_interval', interval, function (error) {
+          status.textContent = error ? Homey.__('settings.save_error') : Homey.__('settings.saved');
+          saveButton.disabled = false;
+        });
+      });
+    }
+  </script>
+</body>
+</html>

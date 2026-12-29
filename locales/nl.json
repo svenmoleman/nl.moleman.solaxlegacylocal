@@ -1,0 +1,35 @@
+{
+  "settings": {
+    "brand_title": "SolaX lokaal",
+    "brand_description": "Beheer het uitleesinterval van je lokale omvormer.",
+    "interval_label": "Uitleesinterval (seconden)",
+    "interval_description": "Sla een waarde op om deze op alle SolaX-apparaten toe te passen. Zolang er geen app-interval is opgeslagen, blijft elk apparaat zijn eigen interval gebruiken.",
+    "save": "Interval opslaan",
+    "saved": "Interval opgeslagen en toegepast op alle SolaX-apparaten.",
+    "invalid": "Voer een geheel aantal seconden tussen 1 en 3600 in.",
+    "save_error": "Het interval kon niet worden opgeslagen. Probeer het opnieuw."
+  },
+  "pair": {
+    "device_name": "SolaX-omvormer",
+    "host": {
+      "brand_title": "SolaX lokaal",
+      "brand_description": "Lokale monitoring voor je SolaX-omvormer.",
+      "title": "SolaX-dongle verbinden",
+      "label": "IP-adres van de dongle",
+      "placeholder": "Bijvoorbeeld 192.168.1.36",
+      "connect": "Verbinden"
+    },
+    "errors": {
+      "invalid_host": "Voer een geldig lokaal IPv4-adres in.",
+      "connection_failed": "De SolaX-dongle kon niet worden uitgelezen. Controleer het IP-adres en de lokale netwerkverbinding.",
+      "connect_first": "Verbind eerst met een SolaX-dongle."
+    }
+  },
+  "device": {
+    "errors": {
+      "invalid_host": "Voer een geldig lokaal IPv4-adres in.",
+      "invalid_interval": "Het uitleesinterval moet tussen 1 en 3600 hele seconden liggen.",
+      "unavailable": "De SolaX-dongle kon niet worden uitgelezen. De laatste productiewaarde blijft behouden totdat een nieuwe uitlezing slaagt."
+    }
+  }
+}

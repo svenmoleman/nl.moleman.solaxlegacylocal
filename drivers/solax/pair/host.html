@@ -1,0 +1,124 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 24px;
+      color: #202b35;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 3px solid #f6c542;
+    }
+
+    .brand img {
+      width: 56px;
+      height: 56px;
+      flex: 0 0 auto;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: #59636d;
+    }
+
+    label, input, button {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    input, button {
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 6px;
+    }
+
+    input:focus-visible, button:focus-visible {
+      outline: 3px solid #202b35;
+      outline-offset: 2px;
+    }
+
+    button {
+      margin-top: 16px;
+      border: 0;
+      background: #f6c542;
+      color: #202b35;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.65;
+    }
+
+    #error {
+      color: #b00020;
+      min-height: 1.4em;
+    }
+  </style>
+</head>
+<body>
+  <header class="brand">
+    <img src="/assets/icon.svg" alt="">
+    <div>
+      <h1 id="brand-title"></h1>
+      <p id="brand-description"></p>
+    </div>
+  </header>
+  <form id="host-form">
+    <label id="host-label" for="host"></label>
+    <input id="host" name="host" type="text" inputmode="decimal" autocomplete="off" required>
+    <p id="error" role="alert"></p>
+    <button id="connect" type="submit"></button>
+  </form>
+  <script>
+    const form = document.getElementById('host-form');
+    const hostInput = document.getElementById('host');
+    const errorElement = document.getElementById('error');
+    const connectButton = document.getElementById('connect');
+
+    Homey.setTitle(Homey.__('pair.host.title'));
+    document.getElementById('brand-title').textContent = Homey.__('pair.host.brand_title');
+    document.getElementById('brand-description').textContent = Homey.__('pair.host.brand_description');
+    document.getElementById('host-label').textContent = Homey.__('pair.host.label');
+    hostInput.placeholder = Homey.__('pair.host.placeholder');
+    connectButton.textContent = Homey.__('pair.host.connect');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      errorElement.textContent = '';
+      connectButton.disabled = true;
+      Homey.showLoadingOverlay();
+
+      try {
+        const result = await Homey.emit('connect', hostInput.value.trim());
+        if (!result?.success) {
+          errorElement.textContent = result?.message || Homey.__('pair.errors.connection_failed');
+          return;
+        }
+        await Homey.nextView();
+      } catch {
+        errorElement.textContent = Homey.__('pair.errors.connection_failed');
+      } finally {
+        Homey.hideLoadingOverlay();
+        connectButton.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

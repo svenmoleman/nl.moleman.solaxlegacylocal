@@ -1,0 +1,29 @@
+{
+  "id": "nl.moleman.solaxlegacylocal",
+  "version": "1.0.0",
+  "compatibility": ">=12.4.0",
+  "sdk": 3,
+  "runtime": "nodejs",
+  "author": "Sven Moleman",
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "SolaX v1",
+    "nl": "SolaX v1"
+  },
+  "description": {
+    "en": "SolaX inverter using v1 dongle",
+    "nl": "SolaX omvormer met v1 dongle"
+  },
+  "category": [
+    "energy"
+  ],
+  "permissions": [],
+  "brandColor": "#B88701",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  }
+}

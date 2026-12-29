@@ -1,0 +1,35 @@
+{
+  "settings": {
+    "brand_title": "SolaX local",
+    "brand_description": "Manage your local inverter polling interval.",
+    "interval_label": "Polling interval (seconds)",
+    "interval_description": "Save a value to apply it to all SolaX devices. Until an app-wide interval is saved, each device continues to use its own interval.",
+    "save": "Save interval",
+    "saved": "Interval saved and applied to all SolaX devices.",
+    "invalid": "Enter a whole number of seconds between 1 and 3600.",
+    "save_error": "The interval could not be saved. Please try again."
+  },
+  "pair": {
+    "device_name": "SolaX inverter",
+    "host": {
+      "brand_title": "SolaX local",
+      "brand_description": "Local monitoring for your SolaX inverter.",
+      "title": "Connect your SolaX dongle",
+      "label": "Dongle IP address",
+      "placeholder": "For example, 192.168.1.36",
+      "connect": "Connect"
+    },
+    "errors": {
+      "invalid_host": "Enter a valid local IPv4 address.",
+      "connection_failed": "Could not read the SolaX dongle. Check its IP address and local network connection.",
+      "connect_first": "Connect to a SolaX dongle before continuing."
+    }
+  },
+  "device": {
+    "errors": {
+      "invalid_host": "Enter a valid local IPv4 address.",
+      "invalid_interval": "The polling interval must be between 1 and 3600 whole seconds.",
+      "unavailable": "The SolaX dongle could not be read. The last production value is retained until a new reading succeeds."
+    }
+  }
+}
